@@ -1,42 +1,30 @@
-PyTorch original implementation of "Making Hard Problems Easier with Custom Data Distributions and Loss Regularization: A Case Study in Modular Arithmetic" (ICML 2025).
+# Transformer Attack on Learning with Errors (LWE) 
 
-**Requirements**
- - Requirements are contained in arithmetic.yml, you can setup a conda env with
-```
-conda env create -f arithmetic.yml
-```
-and then run
-```
-conda activate arithmetic
-```
+## Installation and Setup
 
-**Dataset creation**
-- We provide the dataset generation file in the `/src` folder, in `generation.py` file. 
-
-**Train**
-- We provide a `train.py` file to launch training. 
-- You can use the flags to tailor the generation / training. For instance
-
+Clone this repository to your machine that has at least one GPU.
+Create a conda environment with the requirements using the following commands:
 ```
-python train.py
-
---N 64 # N dimension
---Q 257 # Q prime
---loss_type custom;0.0001 # Type of loss
---n_enc_layers 4 # Number of layers encoders
---hidden_dim 256 # Embedding dimension
+conda create -n <ENV_NAME>
+conda activate <ENV_NAME>
+pip install requirements.txt
 ```
 
-- The full list of flag for the model architecture and training parameters can be found in the method `get_parser` of `main.py`
-
-**Reference**  
-This code is released under a Creative Commons License, see LICENCE file for more details. If you use this code, consider citing
-
-```    
-@article{saxena2024teaching,
-  title={Teaching Transformers Modular Arithmetic at Scale},
-  author={Saxena, Eshika and Alfarano, Alberto and Wenger, Emily and Lauter, Kristin},
-  journal={arXiv preprint arXiv:2410.03569},
-  year={2024}
-}
+## Running an Experiment
+Run the following command to submit a job to SLURM.
 ```
+python run.py --sweep sweep.json --exp_name <EXP_NAME> --ngpus 8
+```
+You can also run a sample experiment locally in the `local_training.ipynb` notebook for debugging.
+
+See `main.py` for the parameter list to set in your `sweep.json`
+
+## Analyzing Experiments
+`notebooks/embeddings.ipynb`: Produces visualizations of the model's internal representations on a batch of test data
+
+`notebooks/bit_ranking.ipynb`: Produces visualizations of distinguisher scores over time and positional embedding weights
+
+Additional metrics are logged in W&B if you set the `wandb` param to `true`.
+
+## NIPS checkpoint
+https://github.com/fairinternal/lwe_arit/commit/800804f73bea0cc8b69d8a62e023c46291e4f66a is the final commit after NIPS. Everything on top is exploratory. 

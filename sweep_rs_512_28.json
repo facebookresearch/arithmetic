@@ -1,0 +1,17 @@
+{
+    "lr": [0.000005],
+    "weight_decay": [0.03],
+    "clip_grad_norm": [5],
+    "model_seed": [51, 59],
+    "SUBSWEEP_dim": {
+        "4r": {"hidden_dim": [512], "n_enc_heads": [8], "n_enc_layers": [4], "data_budget": [4000000, 50000000], "data_folder": ["/checkpoint/albealfa/dumped/lwe_consolidated_datasets/n512_logq28/all_data/ternary_secrets_hw_8_16_hwc_3_6"]},
+        "4s": {"hidden_dim": [512], "n_enc_heads": [8], "n_enc_layers": [4], "data_budget": [4000000, 50000000, 200000000], "data_folder": ["/checkpoint/albealfa/dumped/lwe_consolidated_datasets/n512_logq28/ternary_synthetic_data/300010000"]}
+    },
+    "N": [512], 
+    "Q": [179067461], 
+    "SUBSWEEP_hw": {
+        "b1": {"hamming_weight": [10], "hamming_weight_cruel": [4, 5, 6], "secret_seed": [0]},
+        "c1": {"hamming_weight": [12], "hamming_weight_cruel": [5, 6], "secret_seed": [0, 1]},
+        "c2": {"hamming_weight": [14], "hamming_weight_cruel": [6], "secret_seed": [0, 1]}
+    }
+}

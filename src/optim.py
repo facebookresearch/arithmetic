@@ -1,9 +1,3 @@
-# Copyright (c) Meta Platforms, Inc. and affiliates.
-# All rights reserved.
-
-# This source code is licensed under the license found in the
-# LICENSE file in the root directory of this source tree.
-
 import math
 
 from torch import optim
@@ -59,6 +53,10 @@ def get_optimizer(parameters, params):
     optim_params["lr"] = params.lr
     optim_params["weight_decay"] = params.weight_decay
     optim_params["total_iterations"] = params.steps_per_epoch * params.epochs
-    optim_params["min_lr"] = 0.1 * params.lr
+
+    if params.scheduler:
+        optim_params["min_lr"] = 0.1 * params.lr
+    else:
+        optim_params["min_lr"] = params.lr
 
     return optim_fn(parameters, **optim_params)

@@ -1,0 +1,18 @@
+{
+    "lr": [0.000005],
+    "weight_decay": [0.03],
+    "clip_grad_norm": [5],
+    "SUBSWEEP_dim": {
+        "4r": {"hidden_dim": [512], "n_enc_heads": [8], "n_enc_layers": [4], "data_budget": [4000000, 20000000, 40000000], "data_folder": ["/checkpoint/albealfa/dumped/lwe_consolidated_datasets/n1024_logq26/all_data/binary_secrets_hw_6_18_hwc_3_6"]},
+        "4s": {"hidden_dim": [512], "n_enc_heads": [8], "n_enc_layers": [4], "data_budget": [4000000, 20000000, 40000000, 100000000, 200000000], "data_folder": ["/checkpoint/albealfa/dumped/lwe_consolidated_datasets/n1024_logq26/synthetic_data/200011000"]}
+    },
+    "N": [1024], 
+    "Q": [41223389], 
+    "SUBSWEEP_hw": {
+        "b1": {"hamming_weight": [6], "hamming_weight_cruel": [4], "secret_seed": [0], "model_seed": [51, 55, 59, 63, 67, 71]},
+        "c1": {"hamming_weight": [7], "hamming_weight_cruel": [5], "secret_seed": [0], "model_seed": [51, 55, 59, 63, 67, 71]},
+        "d1": {"hamming_weight": [8], "hamming_weight_cruel": [5], "secret_seed": [0], "model_seed": [51, 55, 59, 63, 67, 71]},
+        "d2": {"hamming_weight": [8], "hamming_weight_cruel": [6], "secret_seed": [0], "model_seed": [51, 55, 59, 63]},
+        "e1": {"hamming_weight": [9], "hamming_weight_cruel": [6], "secret_seed": [0], "model_seed": [51, 55, 59, 63]}
+    }
+}

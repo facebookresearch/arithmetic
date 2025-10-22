@@ -1,0 +1,48 @@
+{
+    "SUBSWEEP_data": {
+        "0": {
+            "data_budget": [2500000],
+            "repetitions": [1, 2, 4, 8, 16, 32, 64]
+        },
+        "1": {
+            "data_budget": [5000000],
+            "repetitions": [1, 2, 4, 8, 16, 32]
+        },
+        "2": {
+            "data_budget": [10000000],
+            "repetitions": [1, 2, 4, 8, 16]
+        },
+        "3": {
+            "data_budget": [20000000],
+            "repetitions": [1, 2, 4, 8]
+        },
+        "4": {
+            "data_budget": [40000000],
+            "repetitions": [1, 2, 4]
+        },
+        "5": {
+            "data_budget": [80000000],
+            "repetitions": [1, 2]
+        },
+        "6": {
+            "data_budget": [160000000],
+            "repetitions": [1]
+        }
+    },
+    "lr": [0.000005],
+    "weight_decay": [0.03],
+    "clip_grad_norm": [5],
+    "model_seed": [51, 52, 53, 54],
+    "reduced": [false],
+    "hidden_dim": [256], 
+    "n_enc_heads": [4], 
+    "n_enc_layers": [4], 
+    "add_cool_cruel_embedding": [false],
+    "steps_per_epoch": [1000],
+    "N": [32, 64, 96, 128], 
+    "Q": [3329, 842779, 179067461], 
+    "hamming_weight": [9, 10, 11, 12],
+    "secret_seed": [0],
+    "batch_size": [200],
+    "batch_size_eval": [400]
+}
